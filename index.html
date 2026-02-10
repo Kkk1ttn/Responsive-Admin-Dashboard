@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>March Premium Analytics | Real-time v2.0</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="light-theme">
+
+    <div id="auth-screen" class="screen hidden">
+        <button class="btn-back" onclick="showDashboard()">
+            <i data-lucide="arrow-left"></i> กลับไปหน้า Dashboard
+        </button>
+        <div class="auth-overlay">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="logo">MARCH<span>.</span></div>
+                    <h2 id="auth-title">Welcome Back</h2>
+                    <p id="auth-subtitle">กรุณากรอกข้อมูลเพื่อเข้าสู่ระบบ</p>
+                </div>
+                
+                <form id="auth-form" onsubmit="handleAuth(event)">
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="admin@march.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="••••••••" required>
+                    </div>
+                    
+                    <div id="signup-only-fields" class="hidden">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="John Doe">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-auth" id="btn-submit">Sign In</button>
+                </form>
+
+                <div class="auth-footer">
+                    <p id="toggle-text">ยังไม่มีบัญชี? <span onclick="toggleAuthMode()">สมัครสมาชิก</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-screen" class="screen">
+        <div class="dashboard-layout">
+            
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">MARCH<span>.</span></div>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <div class="nav-section">
+                        <small>CORE ANALYTICS</small>
+                        <ul>
+                            <li class="active"><i data-lucide="layout-grid"></i> Dashboard</li>
+                            <li><i data-lucide="bar-chart-horizontal"></i> Reports</li>
+                            <li><i data-lucide="users"></i> Customers</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="nav-section">
+                        <small>AUTHENTICATION</small>
+                        <ul>
+                            <li onclick="goToAuth()"><i data-lucide="log-in"></i> Login</li>
+                            <li onclick="goToAuth()"><i data-lucide="user-plus"></i> Sign Up</li>
+                        </ul>
+                    </div>
+                </nav>
+
+                <div class="sidebar-user">
+                    <div class="avatar-small"></div>
+                    <div class="user-info">
+                        <strong>Guest Mode</strong>
+                        <span>Real-time Active</span>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <header class="main-header">
+                    <div class="search-bar">
+                        <i data-lucide="search"></i>
+                        <input type="text" placeholder="search">
+                    </div>
+                    <div class="header-actions">
+                        <button class="icon-btn"><i data-lucide="bell"></i><span class="dot"></span></button>
+                        <button class="icon-btn" id="theme-toggle"><i data-lucide="moon"></i></button>
+                        
+                        <div class="user-profile-block">
+                            <span class="lang-selector">TH / EN</span>
+                            <div class="divider-v"></div>
+                            <div class="avatar-circle"></div>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="content-body">
+                    <div class="grid-container">
+                        
+                        <div class="stats-column">
+                            <div class="kpi-card">
+                                <div class="kpi-top">
+                                    <div class="kpi-icon blue"><i data-lucide="eye"></i></div>
+                                    <span class="kpi-label">Total Visitors</span>
+                                </div>
+                                <h1 class="kpi-value" id="kpi-v">5.9M</h1>
+                                <a href="#" class="kpi-link">Traffic sources <i data-lucide="chevron-right"></i></a>
+                            </div>
+
+                            <div class="kpi-card">
+                                <div class="kpi-top">
+                                    <div class="kpi-icon orange"><i data-lucide="trending-down"></i></div>
+                                    <span class="kpi-label">Bounce Rate</span>
+                                </div>
+                                <h1 class="kpi-value" id="kpi-b">62.11%</h1>
+                                <a href="#" class="kpi-link">Performance <i data-lucide="chevron-right"></i></a>
+                            </div>
+
+                            <div class="kpi-card">
+                                <div class="kpi-top">
+                                    <div class="kpi-icon green"><i data-lucide="zap"></i></div>
+                                    <span class="kpi-label">Conversion</span>
+                                </div>
+                                <h1 class="kpi-value" id="kpi-c">21.91%</h1>
+                                <a href="#" class="kpi-link">Top Products <i data-lucide="chevron-right"></i></a>
+                            </div>
+                        </div>
+
+                        <div class="main-chart-card">
+                            <div class="chart-controls">
+                                <div class="chart-tabs">
+                                    <button class="tab active">
+                                        <span class="tab-label">New Users</span>
+                                        <span class="tab-val" id="tab-u">275K</span>
+                                    </button>
+                                    <button class="tab">
+                                        <span class="tab-label">Avg. Session</span>
+                                        <span class="tab-val">3m 12s</span>
+                                    </button>
+                                </div>
+                                <div class="chart-legend">
+                                    <span class="legend-item"><i class="line solid"></i> Actual</span>
+                                    <span class="legend-item"><i class="line dashed"></i> Projected</span>
+                                </div>
+                            </div>
+                            
+                            <div class="canvas-container">
+                                <canvas id="realtimeChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
